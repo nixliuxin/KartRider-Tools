@@ -1,0 +1,7 @@
+#!/bin/sh
+# commit message 的四条判据 —— 全英文 / type 前缀 / 标题 <=72 / 不署 AI 作者。
+# 真源 .cursor/rules/git-operations.mdc,由来 xstack/docs/Commit Messages.md。
+#
+# 这个 hook 进版本库、靠 core.hooksPath 生效(postinstall 会设)。放 .git/hooks/ 里
+# 换台机器就静默没了 —— 01.SPACE 2026-04 到 08-19 正是这么丢掉 GIT_CONFIRM 那道网的。
+node scripts/check-commit-msg.mjs "$1" || exit 1
